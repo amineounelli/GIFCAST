@@ -1,0 +1,15 @@
+<div class="card">
+
+  <h2>{{ data.name }}</h2>
+
+  <div class="temp">
+    {{ data.main.temp | number:'1.0-0' }}°C
+  </div>
+
+  <div class="info">
+    <p>{{ data.weather[0].description }}</p>
+    <p>Humidity: {{ data.main.humidity }}%</p>
+    <p>Wind: {{ data.wind.speed }} m/s</p>
+  </div>
+
+</div>

@@ -1,0 +1,74 @@
+<div id="app-bg" [ngClass]="backgroundClass" class="app-bg">
+
+  <div class="home-container">
+
+    <h1 class="title">GIFCast🌞</h1>
+
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search for a city..."
+        [(ngModel)]="city"
+        (keyup.enter)="searchWeather()"
+      >
+      <button (click)="searchWeather()">Search</button>
+    </div>
+
+    <div class="history-card" *ngIf="searchHistory.length > 0">
+      <div class="history-header">
+        <span>Recent searches</span>
+        <button class="history-clear" (click)="clearHistory()">Clear</button>
+      </div>
+
+      <div class="history-items">
+        <div
+          class="history-entry"
+          *ngFor="let item of searchHistory"
+          (click)="applyHistory(item)"
+        >
+          {{ item }}
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="skeleton-card">
+      <div class="skeleton skeleton-title"></div>
+      <div class="skeleton skeleton-temp"></div>
+      <div class="skeleton skeleton-line"></div>
+      <div class="skeleton skeleton-line small"></div>
+    </div>
+
+<div *ngIf="errorMessage" class="error-box">
+  <div class="error-content">
+    <span class="error-title">Error</span>
+    <p>{{ errorMessage }}</p>
+  </div>
+</div>
+
+
+<div class="weather-visual-card" *ngIf="weatherImage">
+  <img [src]="weatherImage" alt="Weather visual" />
+</div>
+
+    <div class="extra-cards" *ngIf="weatherData">
+      <div class="side-card">
+        <h3>Air Quality</h3>
+        <p>AQI: 42 (Good)</p>
+        <p>PM2.5: Low</p>
+      </div>
+
+      <div class="side-card">
+        <h3>Sun & Wind</h3>
+        <p>Sunrise: 06:45</p>
+        <p>Wind: {{ weatherData.wind.speed }} m/s</p>
+      </div>
+    </div>
+
+    <weather-card
+      *ngIf="weatherData"
+      [data]="weatherData">
+    </weather-card>
+
+  </div>
+
+</div>

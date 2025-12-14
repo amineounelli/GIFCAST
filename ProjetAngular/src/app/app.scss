@@ -1,0 +1,45 @@
+:root {
+  --bg: #0d0d0d;
+  --card-bg: #151515;
+  --accent: #ff6b00;
+  --text: #eaeaea;
+  --text-dim: #888;
+  --radius: 18px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  transition: background 0.6s ease;
+}
+
+.bg-clear {
+  background: radial-gradient(circle at top, #1a1a1a, #0d0d0d);
+}
+
+.bg-clouds {
+  background: radial-gradient(circle at top, #303030, #0d0d0d);
+}
+
+.bg-rain {
+  background: radial-gradient(circle at top, #1b2a34, #0d0d0d);
+}
+
+.bg-storm {
+  background: radial-gradient(circle at top, #2a1f33, #0d0d0d);
+}
+
+.bg-snow {
+  background: radial-gradient(circle at top, #cfd4e4, #5f6f92);
+}
+
+.bg-mist {
+  background: radial-gradient(circle at top, #5e5e5e, #222);
+}
+
+* {
+  transition: 0.2s ease;
+}

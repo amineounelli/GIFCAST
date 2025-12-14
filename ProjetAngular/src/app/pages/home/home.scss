@@ -1,0 +1,295 @@
+.app-bg {
+  width: 100%;
+  min-height: 100vh;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  transition: background-color 0.5s ease;
+}
+
+:host {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+}
+
+.home-container {
+  max-width: 480px;
+  width: 100%;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+
+.search-box {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+
+  input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 16px;
+    box-shadow: 0 0 8px rgba(255, 136, 0, 0.25);
+    backdrop-filter: blur(10px);
+    transition: 0.25s;
+  }
+
+  input:focus {
+    box-shadow: 0 0 12px rgba(255, 136, 0, 0.5);
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  button {
+    background: #ff8800;
+    border: none;
+    padding: 12px 20px;
+    color: black;
+    border-radius: var(--radius);
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 14px rgba(255, 136, 0, 0.7);
+    transition: 0.25s;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(255, 136, 0, 1);
+  }
+}
+
+.history-card {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  animation: fadeIn 0.25s ease-out;
+
+  /* ensure centered horizontally */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #dddddd;
+  margin-bottom: 10px;
+}
+
+.history-clear {
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  color: #ff6b6b;
+  cursor: pointer;
+  padding: 4px 6px;
+  opacity: 0.8;
+}
+
+.history-clear:hover {
+  opacity: 1;
+}
+
+.history-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-entry {
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  font-size: 13px;
+  color: #e5e5e5;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.history-entry:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.weather-visual {
+  width: 220px;
+  height: 220px;
+  margin: 15px auto;
+  object-fit: contain;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.skeleton-card {
+  width: 100%;
+  padding: 20px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 12px rgba(255,255,255,0.05);
+  animation: fadeIn 0.2s ease-out;
+
+  /* center */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.skeleton {
+  background: linear-gradient(90deg,
+      rgba(255,255,255,0.08) 0%,
+      rgba(255,255,255,0.15) 50%,
+      rgba(255,255,255,0.08) 100%);
+  background-size: 200% 100%;
+  border-radius: 12px;
+  animation: skeletonLoading 1.4s infinite ease-in-out;
+}
+
+.skeleton-title { height: 28px; width: 70%; margin: 10px auto; }
+.skeleton-temp { height: 40px; width: 45%; margin: 15px auto; }
+.skeleton-line { height: 14px; width: 80%; margin: 10px auto; }
+.skeleton-line.small { width: 60%; }
+
+@keyframes skeletonLoading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bg-clear { background-color: #87CEEB; }
+.bg-clouds { background-color: #b0bec5; }
+.bg-rain { background-color: #546e7a; }
+.bg-thunder { background-color: #37474f; }
+.bg-snow { background-color: #e0f7fa; }
+.bg-mist { background-color: #cfd8dc; }
+.bg-default { background-color: #90a4ae; }
+
+.extra-cards {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 15px 0 20px 0;
+
+  /* fade animation like other components */
+  animation: fadeIn 0.35s ease-out;
+}
+
+.side-card {
+  flex: 1;
+  max-width: 150px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  font-size: 13px;
+  color: #eaeaea;
+  box-shadow: 0 0 10px rgba(255,255,255,0.04);
+  transition: 0.2s;
+}
+
+.side-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.12);
+}
+
+.side-card h3 {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.error-box {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: rgba(255, 0, 0, 0.15);
+  border: 1px solid rgba(255, 60, 60, 0.4);
+  backdrop-filter: blur(6px);
+  color: #ff6b6b; font-size: 0.95rem;
+  box-shadow: 0 0 12px rgba(255, 60, 60, 0.25);
+  animation: shake 0.25s ease-in-out;
+  text-align: center;
+}
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+.error-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.error-title {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 8px rgba(255, 80, 80, 0.4);
+}
+
+.weather-visual-card {
+  width: 240px;
+  height: 240px;
+  margin: 20px auto;
+  padding: 18px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  backdrop-filter: blur(10px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-shadow:
+    0 0 12px rgba(255, 255, 255, 0.05),
+    0 0 20px rgba(0, 0, 0, 0.15);
+
+  animation: fadeIn 0.35s ease-out;
+}
+
+.weather-visual-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
